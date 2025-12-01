@@ -1,0 +1,24 @@
+<div class="columns is-vcentered">
+    <div class="column">
+        <app-card [name]="cardForm.value.name!" [cardNumber]="cardForm.controls.cardNumber.value!"
+            [expiration]="cardForm.get('expiration')?.value!" />
+    </div>
+    <div class="column">
+        <form [formGroup]="cardForm" (ngSubmit)="onSubmit()">
+            <app-input label="Name" [control]="cardForm.controls.name" />
+            <app-input label="Card Number" [control]="cardForm.controls.cardNumber" />
+            <div class="columns">
+                <div class="column">
+                    <app-input label="Expiration" [control]="cardForm.controls.expiration" />
+                </div>
+                <div class="column">
+                    <app-input label="Security Code" [control]="cardForm.controls.securityCode" />
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="button is-primary" [disabled]="cardForm.invalid" type="submit">Submit</button>
+                <button class="button is-warning" type="button" (click)="onResetClick()">Reset</button>
+            </div>
+        </form>
+    </div>
+</div>
